@@ -1,0 +1,54 @@
+[package]
+name = "laravel-seed-generator"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: generate Laravel Rust seeders from existing database tables, the counterpart of orangehill/iseed"
+repository = "https://github.com/ozkanozcan/laravel-seed-generator-rust"
+documentation = "https://docs.rs/laravel-seed-generator"
+readme = "README.md"
+keywords = ["laravel", "seeder", "database", "iseed", "ozsuite"]
+categories = ["database", "command-line-utilities"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+
+[features]
+default = ["laravel", "sqlite"]
+# The Laravel Rust integration: config section, service provider, the `iseed` command and the database reader. It needs
+# a database backend: pick one of the three features below. The reader supports the backends that are enabled here.
+laravel = ["dep:laravel-rust", "dep:serde_json", "laravel-rust/database"]
+# SQLite backend (on by default).
+sqlite = ["laravel", "laravel-rust/database-sqlite"]
+# PostgreSQL backend: `default-features = false, features = ["laravel", "postgres"]` builds without SQLite.
+postgres = ["laravel", "laravel-rust/database-postgres"]
+# MySQL backend.
+mysql = ["laravel", "laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+thiserror = "2"
+# Already a dependency of laravel-rust; reads JSON columns on PostgreSQL and MySQL.
+serde_json = { version = "1", optional = true }
+
+[dev-dependencies]
+# The tests run against the framework's in-memory SQLite whichever backend the crate is built for.
+laravel-rust = { version = "0.1", default-features = false, features = ["database-sqlite"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[[example]]
+name = "generate"
+
+[[example]]
+name = "app"
+required-features = ["laravel"]

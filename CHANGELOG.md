@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-03
+
+First release, a Rust counterpart of the PHP package `orangehill/iseed`.
+
+### Added
+
+- Core, framework-independent: `generate_seeder` turns a `TableData` (columns and `SeedValue` rows) into the source of
+  a Laravel Rust `#[seeder]` function. Strings are escaped (quotes, backslashes, control characters, bidirectional
+  and zero-width marks; other Unicode is kept), `NULL` is typed (`None::<i64>`), booleans, integers (including values
+  beyond `i64`), floats (shortest exact text, `NaN` and infinities), decimals, dates, times, timestamps, UUIDs and
+  JSON are written as typed values, and binary data is written as hex (default), base64 or a byte-string literal.
+- Seeder naming like iSeed (`users` becomes `users_table_seeder`, with `--classnameprefix` and `--classnamesuffix`),
+  chunked inserts (`chunk_size`, lowered automatically for wide tables), a custom stub template with placeholders,
+  `prerun` and `postrun` events, foreign key checks skipped through the framework's
+  `without_foreign_key_constraints`, PostgreSQL sequence reset, and a named connection.
+- `register` module: adds `mod` and `pub use` lines and the `name().await?` call to `database/seeders/mod.rs` (inside
+  an `// iseed_start` and `// iseed_end` section when there is one), and cleans the section (`--clean`).
+- `laravel` feature (default) with backend features `sqlite` (default), `postgres` and `mysql`: the `iseed` command with
+  the options of `php artisan iseed` (`tables`, `--clean`, `--force`, `--database`, `--max`, `--chunksize`,
+  `--exclude`, `--prerun`, `--postrun`, `--noregister`, `--orderby`, `--direction`, `--classnameprefix`,
+  `--classnamesuffix`, `--where`, `--skip-fk-checks`, `--skip`, `--reset-sequences`, plus `--blob-format`), the `iseed`
+  config section (`ISEED_PATH`, `ISEED_CHUNK_SIZE`, `ISEED_STUB_PATH`, `ISEED_BLOB_FORMAT`), `IseedServiceProvider`,
+  and `read_table`, `list_tables` and `generate_table` to use the reader from code.
+- Tests: snapshot tests whose snapshot files are compiled as modules, so generated code is known to build, and a
+  round trip on the framework's in-memory SQLite that seeds a table from its own generated seeder and reads it back
+  unchanged (strings, NULLs, booleans, numbers, blobs, dates, unicode).
