@@ -7,7 +7,7 @@ Generate [Laravel Rust](https://laravel.com/rust) seeders from the rows that are
 Tihomir Opacic and the Orange Hill Development contributors. The command is called `iseed`, takes the same options
 and writes the same kind of file: delete the table, insert the rows in chunks.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x and 0.2.x) is in beta and its API may change before 1.0. All framework
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.3.x) is in beta and its API may change before 1.0. All framework
 > code in this crate lives in the `integration` module behind the `laravel` feature, so a framework change only
 > touches that layer. The row-to-source generator does not depend on a database or on the framework.
 

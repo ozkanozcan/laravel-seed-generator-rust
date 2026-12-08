@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
 
+## [0.2.0] - 2026-12-09
+
+### Changed
+
+- Requires Laravel Rust 0.3 (`laravel-rust = "0.3"`), which replaced sqlx with its own database drivers. The
+  integration uses the renamed `laravel::db` types (`Transaction`, `Connection`, `Row`). Applications on Laravel
+  Rust 0.2 or older stay on the previous release of this package.
+- The table reader no longer goes through sqlx row types. On PostgreSQL and MySQL or MariaDB a cell is read by its
+  column's declared type; on SQLite by the stored value, as before. MariaDB `json` columns (`longtext` with a
+  `json_valid` check) are read as JSON. A column of a type the reader does not map is read as text.
+- The reader works with every database backend enabled on `laravel-rust`; the "backend not enabled" error is gone.
+- New `tests/servers.rs` checks every mapped type against real PostgreSQL and MariaDB servers when
+  `SEED_TEST_POSTGRES_URL` and `SEED_TEST_MARIADB_URL` are set.
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed
